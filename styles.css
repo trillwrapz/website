@@ -303,3 +303,9 @@ input[type=file]::file-selector-button{background:var(--pink);color:#fff;border:
 .adpts span{color:#d6d6de;font-size:15px}
 @media (max-width:860px){.adband .wrap{grid-template-columns:minmax(0,1fr)}}
 .sendnote{background:rgba(0,226,253,.08);border:1px solid rgba(0,226,253,.35);border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.gfilter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.gfilter button{font:inherit;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
+.gfilter button.on{background:#FB0378;border-color:#FB0378}
+.gallery{grid-auto-flow:dense}
+.gallery figure.hide{display:none}
+.fleet-photo{padding:0;overflow:hidden}.fleet-photo img{width:100%;height:100%;object-fit:cover;display:block}

@@ -336,3 +336,8 @@ if(form){
   });
 }
 }
+/* ---------- gallery filter ---------- */
+document.querySelectorAll(".gfilter button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".gfilter button").forEach(x=>x.classList.toggle("on",x===b));
+  const f=b.dataset.f;document.querySelectorAll(".gallery figure[data-cat]").forEach(fg=>fg.classList.toggle("hide",f!=="all"&&fg.dataset.cat!==f));
+}));
