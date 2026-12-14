@@ -329,3 +329,7 @@ input[type=file]::file-selector-button{background:var(--pink);color:#fff;border:
 .testi{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
 .phones.solo{overflow:visible;justify-content:center}
 @media (max-width:800px){.testi{grid-template-columns:1fr}}
+/* glowing brand headlines */
+section h2{background:linear-gradient(90deg,#FB0378 0%,#ff5fb0 45%,#00E2FD 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(251,3,120,.45)) drop-shadow(0 0 18px rgba(0,226,253,.25))}
+section h2 .pink,section h2 .cyan{color:transparent;-webkit-text-fill-color:transparent}
+.card h3{text-shadow:0 0 12px rgba(251,3,120,.35)}
