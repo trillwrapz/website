@@ -309,3 +309,4 @@ input[type=file]::file-selector-button{background:var(--pink);color:#fff;border:
 .gallery{grid-auto-flow:dense}
 .gallery figure.hide{display:none}
 .fleet-photo{padding:0;overflow:hidden}.fleet-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery video{width:100%;height:100%;object-fit:cover;display:block}
