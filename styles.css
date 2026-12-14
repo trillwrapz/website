@@ -326,3 +326,6 @@ input[type=file]::file-selector-button{background:var(--pink);color:#fff;border:
 .phone .stats{display:flex;justify-content:space-around;margin:12px 4px 6px;font-weight:700;font-size:14px}
 .phone .stats span:first-child{color:#00E2FD}.phone .stats span:nth-child(2){color:#FB0378}
 .phone .pcap{display:block;text-align:center;font-size:13px;opacity:.8;margin-top:4px}
+.testi{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.phones.solo{overflow:visible;justify-content:center}
+@media (max-width:800px){.testi{grid-template-columns:1fr}}
