@@ -384,3 +384,10 @@ nav.links{align-items:center}nav.links a{white-space:nowrap}
 @media (min-width:901px){nav.links{flex-wrap:nowrap}header.top .call{white-space:nowrap}}
 @media (min-width:901px) and (max-width:1420px){nav.links{gap:14px}nav.links a{font-size:14px}header.top .call{display:none}}
 @media (max-width:900px){.links a.navhot{padding:10px 14px;align-self:stretch}}
+
+.workhead{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.workhead h2{margin-bottom:0}
+.howdone{position:relative;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-family:var(--head);font-style:italic;font-weight:800;font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:#fff;text-decoration:none;background:linear-gradient(#0a0a0e,#0a0a0e) padding-box,linear-gradient(90deg,#FB0378,#00E2FD) border-box;border:2px solid transparent;text-shadow:0 0 8px rgba(251,3,120,.8),0 0 14px rgba(0,226,253,.6);box-shadow:-6px 0 18px rgba(251,3,120,.45),6px 0 18px rgba(0,226,253,.45);animation:howglow 2.6s ease-in-out infinite}
+.howdone span{font-size:.75em;color:#00E2FD}
+.howdone:hover{transform:translateY(-1px);box-shadow:-8px 0 26px rgba(251,3,120,.7),8px 0 26px rgba(0,226,253,.7)}
+@keyframes howglow{0%,100%{box-shadow:-6px 0 16px rgba(251,3,120,.4),6px 0 16px rgba(0,226,253,.4)}50%{box-shadow:-10px 0 28px rgba(251,3,120,.7),10px 0 28px rgba(0,226,253,.7)}}
