@@ -380,3 +380,7 @@ section h2 .pink,section h2 .cyan{color:transparent;-webkit-text-fill-color:tran
 .links a.navhot:hover{background:rgba(0,226,253,.12)}
 @keyframes navglow{0%,100%{box-shadow:0 0 10px rgba(0,226,253,.3),inset 0 0 6px rgba(0,226,253,.12)}50%{box-shadow:0 0 20px rgba(0,226,253,.65),inset 0 0 10px rgba(0,226,253,.25)}}
 @media (prefers-reduced-motion:reduce){.links a.navhot{animation:none}}
+nav.links{align-items:center}nav.links a{white-space:nowrap}
+@media (min-width:901px){nav.links{flex-wrap:nowrap}header.top .call{white-space:nowrap}}
+@media (min-width:901px) and (max-width:1420px){nav.links{gap:14px}nav.links a{font-size:14px}header.top .call{display:none}}
+@media (max-width:900px){.links a.navhot{padding:10px 14px;align-self:stretch}}
