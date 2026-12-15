@@ -335,7 +335,7 @@ section h2 .pink,section h2 .cyan{color:transparent;-webkit-text-fill-color:tran
 .card h3{text-shadow:0 0 12px rgba(251,3,120,.35)}
 .card h3 .sub{font-size:.55em;font-style:normal;font-weight:600;color:var(--cyan);letter-spacing:.02em;margin-left:4px;white-space:nowrap}
 
-.svcline{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--head);font-style:italic;font-weight:800;font-size:clamp(13px,1.3vw,17px);letter-spacing:.01em;text-transform:uppercase}
+.svcline{margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:var(--head);font-style:italic;font-weight:800;font-size:clamp(15px,1.6vw,21px);letter-spacing:.01em;text-transform:uppercase}
 .svcline a{text-decoration:none;color:#FB0378;text-shadow:0 0 8px rgba(251,3,120,.75),0 0 18px rgba(251,3,120,.45);padding-right:.1em}
 .svcline a:nth-of-type(even){color:#00E2FD;text-shadow:0 0 8px rgba(0,226,253,.75),0 0 18px rgba(0,226,253,.45)}
 .svcline a:hover{filter:brightness(1.25)}
