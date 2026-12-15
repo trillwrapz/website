@@ -269,8 +269,22 @@ async function w3f(f){
   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d),signal:ctl.signal});
   clearTimeout(t);const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;
 }
+async function shrinkFiles(fi){
+  const out=new DataTransfer();
+  for(const f of fi.files){
+    if(!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type)||f.size<600*1024){out.items.add(f);continue}
+    try{const bm=await createImageBitmap(f);const sc=Math.min(1,1800/Math.max(bm.width,bm.height));
+      const c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+      const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));out.items.add(new File([bl],f.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}))}
+    catch(_){out.items.add(f)}
+  }
+  fi.files=out.files;
+}
 const ff=document.getElementById("fleetForm");
 if(ff){
+  const fi0=document.getElementById("f-files"),fl=document.getElementById("f-filelist");
+  if(fi0&&fl)fi0.addEventListener("change",()=>{fl.innerHTML="";[...fi0.files].forEach(f=>{const li=document.createElement("li");li.textContent=f.name+" ("+(f.size/1048576).toFixed(1)+"MB)";fl.appendChild(li)})});
+  if(/[?&]sent=1/.test(location.search)){ff.hidden=false;[...ff.children].forEach(c=>{if(c.id!=="fleetSent")c.hidden=true});const s=document.getElementById("fleetSent");s.hidden=false;s.textContent="Got it! Your fleet request and photos were sent to the Trill Wrapz team. We'll reach out soon.";setTimeout(()=>s.scrollIntoView({block:"center"}),300)}
   const vl=document.getElementById("vehList");let vn=0;
   const addV=()=>{vn++;const d=document.createElement("div");d.className="row vrow";
     d.innerHTML=`<div><input name="vehicle_${vn}" placeholder="Vehicle ${vn}: 2022 Ford Transit 250" ${vn===1?"required":""} aria-label="Vehicle ${vn} year, make and model"></div><div><input name="vehicle_${vn}_qty" inputmode="numeric" placeholder="How many of these?" aria-label="How many of vehicle ${vn}"></div>`;vl.appendChild(d)};
@@ -285,6 +299,19 @@ if(ff){
     const biz=document.getElementById("f-biz").value,n=[...ff.querySelectorAll('.vrow')].length;
     document.getElementById("f-subject").value=`🚚 FLEET lead: ${biz} (${n} vehicle type${n>1?"s":""})`;
     const b=document.getElementById("fleetBtn");b.disabled=true;b.textContent="Sending…";
+    const fi=document.getElementById("f-files");
+    if(fi&&fi.files.length){
+      if(ff.querySelector('[name=botcheck]').checked)return;
+      b.textContent="Uploading photos…";
+      try{await shrinkFiles(fi)}catch(_){}
+      const tot=[...fi.files].reduce((s,f)=>s+f.size,0);
+      if(tot>10*1024*1024){b.disabled=false;b.textContent="Send fleet request";return err("Those files add up to more than 10MB. Remove a few, or text them to 737-373-3409 after sending.")}
+      ["access_key","from_name","botcheck"].forEach(n=>{const x=ff.querySelector(`[name=${n}]`);if(x)x.disabled=true});
+      const add=(n,v)=>{const x=document.createElement("input");x.type="hidden";x.name=n;x.value=v;ff.appendChild(x)};
+      add("_subject",document.getElementById("f-subject").value+" + photos");add("_captcha","false");add("_template","table");
+      add("_next",location.origin+location.pathname+"?sent=1#fleet-form");
+      ff.action="https://formsubmit.co/wrapteam@trillwrapz.com";ff.submit();return;
+    }
     try{await w3f(ff);ff.reset();ff.hidden=true;document.getElementById("fleetSent").hidden=false;document.getElementById("fleetSent").scrollIntoView({behavior:"smooth",block:"center"})}
     catch(_){err("Your request didn't go through. Please call or text 737-373-3409, or email wrapteam@trillwrapz.com.")}
     b.disabled=false;b.textContent="Send fleet request";

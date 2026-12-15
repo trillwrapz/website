@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:ital,wght@1,800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1214m">
+<link rel="stylesheet" href="styles.css?v=1214n">
 </head>
 <body>
 <!--H-->
@@ -102,9 +102,9 @@
     <div><span>We design it for you</span><span>$250</span></div>
     <div><span>Print-ready file types</span><span>AI, EPS, PDF, SVG</span></div>
    </div>
-   <p class="small" style="margin-top:14px"><b>Photos and artwork:</b> after you send this form, text photos of all four sides of each vehicle, plus any logo or artwork files, to <a href="sms:+17373733409">737-373-3409</a> or email them to <a href="mailto:wrapteam@trillwrapz.com">wrapteam@trillwrapz.com</a>.</p>
+   <p class="small" style="margin-top:14px"><b>Photos and artwork:</b> upload them right in the form, or text them to <a href="sms:+17373733409">737-373-3409</a> or email <a href="mailto:wrapteam@trillwrapz.com">wrapteam@trillwrapz.com</a>.</p>
   </div>
-  <form id="fleetForm" name="fleet" novalidate>
+  <form id="fleetForm" name="fleet" novalidate method="POST" enctype="multipart/form-data">
    <input type="hidden" name="access_key" value="a028f6f8-e87e-4abd-943a-5915ae623e70">
    <input type="hidden" name="from_name" value="🚗 Trill Wrapz Website">
    <input type="hidden" name="subject" id="f-subject" value="FLEET lead">
@@ -133,8 +133,10 @@
     </div>
    </fieldset>
    <div class="row"><div class="full">
-    <label>Photos of each vehicle: driver side, passenger side, front and back</label>
-    <p class="small sendnote"><b>Photos and artwork:</b> after you send this form, text photos of all four sides of each vehicle, plus any logo or artwork files, to <a href="sms:+17373733409">737-373-3409</a> or email them to <a href="mailto:wrapteam@trillwrapz.com">wrapteam@trillwrapz.com</a>.</p>
+    <label for="f-files">Upload photos and artwork (optional)</label>
+    <label class="upbox" for="f-files"><input id="f-files" type="file" name="attachment" multiple accept="image/*,.pdf,.ai,.eps,.svg"><b>Tap to add photos or files</b><span>Driver side, passenger side, front and back of each vehicle, plus any logo or artwork (JPG, PNG, PDF, AI, EPS, SVG)</span></label>
+    <ul class="uplist" id="f-filelist"></ul>
+    <p class="small sendnote">Photos are shrunk automatically before sending. Total limit 10MB. Too big, or easier from your phone? Text them to <a href="sms:+17373733409">737-373-3409</a> or email <a href="mailto:wrapteam@trillwrapz.com">wrapteam@trillwrapz.com</a>.</p>
    </div></div>
    <fieldset class="artbox">
     <label>Artwork</label>
@@ -142,7 +144,7 @@
      <label><input type="radio" name="artwork" value="I have print-ready artwork" required>I have my artwork file</label>
      <label><input type="radio" name="artwork" value="Design it for me ($250 design fee)">I have an idea, design it for me ($250)</label>
     </div>
-    <p class="small" style="margin:8px 0 12px">Have your file? Text or email it to us and skip the design fee. Want us to create it? Send your logo, a sketch or any pictures of looks you like.</p>
+    <p class="small" style="margin:8px 0 12px">Have your file? Upload it above, or text or email it, and skip the design fee. Want us to create it? Send your logo, a sketch or any pictures of looks you like.</p>
     <label for="f-ideas">Tell us about it (optional)</label>
     <textarea id="f-ideas" name="design_ideas" placeholder="Business name, phone, website, services, colors you like"></textarea>
    </fieldset>
@@ -191,6 +193,6 @@
  </div>
 </footer>
 <!--/F-->
-<script src="app.js?v=1214m"></script>
+<script src="app.js?v=1214n"></script>
 </body>
 </html>

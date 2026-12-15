@@ -340,3 +340,11 @@ section h2 .pink,section h2 .cyan{color:transparent;-webkit-text-fill-color:tran
 .svcline a:nth-of-type(even){color:#00E2FD;text-shadow:0 0 8px rgba(0,226,253,.75),0 0 18px rgba(0,226,253,.45)}
 .svcline a:hover{filter:brightness(1.25)}
 .svcline i{font-style:normal;color:#fff;opacity:.55}
+
+.upbox{display:block;border:2px dashed rgba(0,226,253,.55);border-radius:14px;padding:18px;text-align:center;cursor:pointer;background:rgba(0,226,253,.05);transition:.2s}
+.upbox:hover{border-color:#FB0378;background:rgba(251,3,120,.06)}
+.upbox input{display:block;margin:0 auto 10px;max-width:100%;color:#cfd3dc}
+.upbox b{display:block;color:#00E2FD;margin-bottom:4px}
+.upbox span{font-size:.85em;opacity:.75}
+.uplist{list-style:none;margin:8px 0 0;padding:0;font-size:.85em;opacity:.85}
+.uplist li:before{content:"📎 "}
