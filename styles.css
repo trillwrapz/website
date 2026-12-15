@@ -406,3 +406,6 @@ nav.links{align-items:center}nav.links a{white-space:nowrap}
 @keyframes hshine{0%,55%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.howdone::before,.howdone .hplay::after{animation:none}}
 @media (max-width:600px){.howdone .htxt b{font-size:16px}}
+.feat-vid{position:relative}
+.shopgrid figure{position:relative}
+.sndtag{position:absolute;top:10px;left:10px;z-index:2;pointer-events:none;display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid rgba(0,226,253,.6);box-shadow:0 0 10px rgba(0,226,253,.35)}
