@@ -359,5 +359,10 @@ const close=()=>{lb.hidden=true;vd.pause();document.body.style.overflow=""};
 lb.querySelector(".x").onclick=close;pv.onclick=e=>{e.stopPropagation();go(-1)};nx.onclick=e=>{e.stopPropagation();go(1)};
 lb.addEventListener("click",e=>{if(e.target===lb)close()});
 document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)});
+/* other photos on the page open the same viewer */
+const key=u=>(u||"").split("?")[0].split("/").pop().replace(/\.(webp|jpg|png|mp4)$/,"").replace(/-\d+$/,"");
+const byKey={};figs.forEach(f=>{[f.querySelector("img")?.getAttribute("src"),f.querySelector("video")?.getAttribute("src"),f.querySelector("video")?.getAttribute("poster"),...(f.dataset.photos||"").split(",")].forEach(u=>{const k=key(u);if(k&&!byKey[k])byKey[k]=f})});
+document.querySelectorAll(".card img").forEach(img=>{const f=byKey[key(img.getAttribute("src"))];if(!f)return;img.style.cursor="zoom-in";img.addEventListener("click",()=>f.click())});
+const sh=document.querySelector(".show");if(sh){sh.style.cursor="zoom-in";sh.addEventListener("click",()=>{let best=null,o=-1;sh.querySelectorAll("img").forEach(im=>{const v=+getComputedStyle(im).opacity;if(v>o){o=v;best=im}});const f=best&&byKey[key(best.getAttribute("src"))];if(f)f.click()})}
 let sx=0;lb.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40&&list.length>1)go(dx<0?1:-1)});
 })();
