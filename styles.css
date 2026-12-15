@@ -409,3 +409,16 @@ nav.links{align-items:center}nav.links a{white-space:nowrap}
 .feat-vid{position:relative}
 .shopgrid figure{position:relative}
 .sndtag{position:absolute;top:10px;left:10px;z-index:2;pointer-events:none;display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid rgba(0,226,253,.6);box-shadow:0 0 10px rgba(0,226,253,.35)}
+/* v1215l: how-it's-done buttons everywhere */
+.howrow{display:flex;justify-content:center;margin:6px 0 34px}
+.howstrip{padding:34px 0}
+.howstrip .howrow{margin:0}
+.links a.howdone.mini{padding:4px 14px 4px 4px;gap:8px;border:2px solid transparent;color:#fff;text-shadow:0 0 8px rgba(251,3,120,.8),0 0 14px rgba(0,226,253,.6);animation:howglow 2.6s ease-in-out infinite;background:linear-gradient(#0a0a0e,#0a0a0e) padding-box,linear-gradient(90deg,#FB0378,#00E2FD) border-box}
+.links a.howdone.mini:hover{background:linear-gradient(#15151b,#15151b) padding-box,linear-gradient(90deg,#FB0378,#00E2FD) border-box}
+.links a.howdone.mini .hplay{width:26px;height:26px;font-size:10px;padding-left:2px}
+.links a.howdone.mini .hplay::after{inset:-3px}
+.links a.howdone.mini .htxt b{font-size:14px;letter-spacing:.02em}
+@media (max-width:900px){.links a.howdone.mini{align-self:center;padding:5px 16px 5px 5px}}
+@media (min-width:901px) and (max-width:1420px){nav.links{gap:12px}.links a.howdone.mini{padding:3px 10px 3px 3px;gap:6px}.links a.howdone.mini .htxt b{font-size:12px;letter-spacing:0}.links a.howdone.mini .hplay{width:22px;height:22px;font-size:9px}}
+@media (min-width:901px) and (max-width:1100px){.links a.howdone.mini .hplay{display:none}.links a.howdone.mini{padding:4px 10px}nav.links a{font-size:13px}}
+@media (min-width:901px) and (max-width:990px){nav.links{gap:9px}nav.links a{font-size:12px}.links a.howdone.mini .htxt b{font-size:11px}}
