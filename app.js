@@ -379,7 +379,7 @@ const show=()=>{const s=list[i],isV=/\.mp4$/.test(s);im.hidden=isV;vd.hidden=!is
 const go=d=>{i=(i+d+list.length)%list.length;show()};
 figs.forEach(f=>{const m=f.querySelector("video")?.getAttribute("src")||f.querySelector("img")?.getAttribute("src");
  const v=f.querySelector("video")?.getAttribute("src"),ph=f.dataset.photos?f.dataset.photos.split(","):null;const p=ph?(v?[v,...ph]:ph):[m];
- if(f.dataset.photos){const n=p.length-1;f.dataset.count="+"+n+(n==1?" photo":" photos");}f.tabIndex=0;f.setAttribute("role","button");
+ if(f.dataset.photos){const n=p.length-1,nv=p.slice(1).filter(u=>/\.mp4$/.test(u)).length,np=n-nv;f.dataset.count="+"+[np?np+(np==1?" photo":" photos"):"",nv?nv+(nv==1?" video":" videos"):""].filter(Boolean).join(", ");}f.tabIndex=0;f.setAttribute("role","button");
  const open=()=>{list=p;i=0;name=f.querySelector("figcaption").textContent;show();lb.hidden=false;document.body.style.overflow="hidden"};
  f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
 const close=()=>{lb.hidden=true;vd.pause();document.body.style.overflow=""};
