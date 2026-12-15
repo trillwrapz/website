@@ -373,8 +373,8 @@ document.querySelectorAll(".gfilter button").forEach(b=>b.addEventListener("clic
 const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");
 lb.innerHTML='<img alt=""><video controls playsinline loop></video><div class="cap"></div><button class="pv" aria-label="Previous">&#8249;</button><button class="nx" aria-label="Next">&#8250;</button><button class="x" aria-label="Close">&times;</button>';
 document.body.appendChild(lb);const im=lb.querySelector("img"),vd=lb.querySelector("video"),cap=lb.querySelector(".cap"),pv=lb.querySelector(".pv"),nx=lb.querySelector(".nx");let list=[],i=0,name="";
-const show=()=>{const s=list[i],isV=/\.mp4$/.test(s);im.hidden=isV;vd.hidden=!isV;
- if(isV){vd.src=s;vd.play().catch(()=>{})}else{vd.pause();vd.removeAttribute("src");im.src=s;im.alt=name+" photo "+(i+1)}
+vd.volume=0.35;const show=()=>{const s=list[i],isV=/\.mp4$/.test(s);im.hidden=isV;vd.hidden=!isV;
+ if(isV){vd.src=s;vd.volume=0.35;vd.play().catch(()=>{})}else{vd.pause();vd.removeAttribute("src");im.src=s;im.alt=name+" photo "+(i+1)}
  const many=list.length>1;pv.hidden=nx.hidden=!many;cap.textContent=many?`${name} · ${i+1} of ${list.length}`:name};
 const go=d=>{i=(i+d+list.length)%list.length;show()};
 figs.forEach(f=>{const m=f.querySelector("video")?.getAttribute("src")||f.querySelector("img")?.getAttribute("src");
