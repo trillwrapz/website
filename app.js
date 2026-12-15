@@ -393,3 +393,11 @@ document.querySelectorAll(".card img").forEach(img=>{const f=byKey[key(img.getAt
 const sh=document.querySelector(".show");if(sh){sh.style.cursor="zoom-in";sh.addEventListener("click",()=>{let best=null,o=-1;sh.querySelectorAll("img").forEach(im=>{const v=+getComputedStyle(im).opacity;if(v>o){o=v;best=im}});const f=best&&byKey[key(best.getAttribute("src"))];if(f)f.click()})}
 let sx=0;lb.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40&&list.length>1)go(dx<0?1:-1)});
 })();
+
+/* analytics events */
+(function(){function ev(n,p){try{window.gtag&&gtag('event',n,p||{})}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+if(h.indexOf('tel:')===0)ev('phone_call_click',{link_url:h,page_path:location.pathname});
+else if(h.indexOf('#quote')>-1)ev('quote_button_click',{page_path:location.pathname});
+else if(/tiktok|instagram|facebook|youtube/i.test(h))ev('social_click',{link_url:h});},true);
+document.addEventListener('submit',function(e){var f=e.target;ev('generate_lead',{form_id:f.id||'',page_path:location.pathname});},true);})();
