@@ -373,3 +373,5 @@ section h2 .pink,section h2 .cyan{color:transparent;-webkit-text-fill-color:tran
 .kicker{color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin-bottom:10px}
 .shop-feature .ticks li:first-child{padding-left:28px}.shop-feature .ticks li:first-child::before{content:"✓"}
 @media (max-width:760px){.shop-feature .wrap{grid-template-columns:1fr}.feat-vid{max-width:420px;width:100%;margin:0 auto}}
+
+.shopgrid figure[data-photos]::after{content:attr(data-count);position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;z-index:2;pointer-events:none}

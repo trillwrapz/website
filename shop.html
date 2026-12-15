@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:ital,wght@1,800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1215c">
+<link rel="stylesheet" href="styles.css?v=1215d">
 </head>
 <body>
 <!--H-->
@@ -62,11 +62,9 @@
 <section class="shop-vids">
  <div class="wrap">
   <div class="shopgrid">
-   <figure><video src="assets/shop/m4-front-end.mp4" poster="assets/shop/m4-front-end.webp" muted loop playsinline preload="none" aria-label="Satin black M4, front end"></video><figcaption><b>Satin black M4, front end</b><span>Laying one sheet of film over the whole nose before we start working it in.</span></figcaption></figure>
-   <figure><video src="assets/shop/truck-side.mp4" poster="assets/shop/truck-side.webp" muted loop playsinline preload="none" aria-label="Door jambs on a 2025 Yukon Denali"></video><figcaption><b>Door jambs</b><span>Wrapping satin black into the door jambs on a 2025 Yukon Denali, so the old color doesn't show when the doors open.</span></figcaption></figure>
-   <figure><video src="assets/shop/gmc-chrome-delete.mp4" poster="assets/shop/gmc-chrome-delete.webp" muted loop playsinline preload="none" aria-label="GMC chrome delete"></video><figcaption><b>GMC chrome delete</b><span>Trimming gloss black around the fender badge, start to finish.</span></figcaption></figure>
-   <figure><video src="assets/shop/m4-bumper.mp4" poster="assets/shop/m4-bumper.webp" muted loop playsinline preload="none" aria-label="Wrapping the bumper intakes"></video><figcaption><b>Wrapping the bumper intakes</b><span>Working film into the M4 intakes and cutting it clean around the grille.</span></figcaption></figure>
-   <figure><video src="assets/shop/tint-forming.mp4" poster="assets/shop/tint-forming.webp" muted loop playsinline preload="none" aria-label="Heat-forming ceramic tint"></video><figcaption><b>Heat-forming ceramic tint</b><span>Shrinking the film to the curve of the glass so it lays flat with no fingers.</span></figcaption></figure>
+   <figure data-photos="assets/shop/m4-bumper.mp4"><video src="assets/shop/m4-front-end.mp4" poster="assets/shop/m4-front-end.webp" muted loop playsinline preload="none" aria-label="Satin black M4, front end"></video><figcaption><b>Satin black M4</b><span>Laying one sheet over the whole front end, then working film into the bumper intakes and cutting it clean around the grille.</span></figcaption></figure>
+   <figure data-photos="assets/shop/gmc-chrome-delete.mp4"><video src="assets/shop/truck-side.mp4" poster="assets/shop/truck-side.webp" muted loop playsinline preload="none" aria-label="Door jambs on a 2025 Yukon Denali"></video><figcaption><b>2025 Yukon Denali</b><span>Wrapping satin black into the door jambs so the old color doesn't show, plus a gloss black chrome delete on the badges.</span></figcaption></figure>
+   <figure><video src="assets/shop/tint-forming.mp4" poster="assets/shop/tint-forming.webp" muted loop playsinline preload="none" aria-label="Hand-cutting ceramic tint"></video><figcaption><b>Hand-cutting ceramic tint</b><span>Cutting the film by hand to the exact shape of the glass before it goes on.</span></figcaption></figure>
    <figure><video src="assets/shop/roof-knifeless.mp4" poster="assets/shop/roof-knifeless.webp" muted loop playsinline preload="none" aria-label="Gloss black roof"></video><figcaption><b>Gloss black roof</b><span>Cutting the roof line with knifeless tape so no blade touches your paint.</span></figcaption></figure>
    <figure><video src="assets/shop/knifeless-doors.mp4" poster="assets/shop/knifeless-doors.webp" muted loop playsinline preload="none" aria-label="Knifeless tape door seams"></video><figcaption><b>Knifeless tape door seams</b><span>Pulling the tape up through the film for a clean seam between the doors, with no blade on your paint.</span></figcaption></figure>
    <figure><video src="assets/shop/fender-satin-black.mp4" poster="assets/shop/fender-satin-black.webp" muted loop playsinline preload="none" aria-label="Satin black over teal"></video><figcaption><b>Satin black over teal</b><span>Working film around the headlight and down into the bumper on a full color change.</span></figcaption></figure>
@@ -108,14 +106,11 @@
  </div>
 </footer>
 <!--/F-->
-<script src="app.js?v=1215c"></script>
+<script src="app.js?v=1215d"></script>
 <script>
 (()=>{const vs=document.querySelectorAll(".shopgrid video,.feat-vid video");
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
-vs.forEach(v=>{io.observe(v);v.closest("figure").addEventListener("click",()=>{v.controls=true;v.muted=false;v.play().catch(()=>{});
- if(v.webkitEnterFullscreen&&!v.requestFullscreen)v.webkitEnterFullscreen();else if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});});
- v.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){v.controls=false;v.muted=true}});
- v.addEventListener("webkitendfullscreen",()=>{v.controls=false;v.muted=true;v.play().catch(()=>{})});});})();
+vs.forEach(v=>io.observe(v));})();
 </script>
 </body>
 </html>

@@ -369,7 +369,7 @@ document.querySelectorAll(".gfilter button").forEach(b=>b.addEventListener("clic
   const f=b.dataset.f;document.querySelectorAll(".gallery figure[data-cat]").forEach(fg=>fg.classList.toggle("hide",f!=="all"&&!fg.dataset.cat.split(" ").includes(f)));
 }));
 /* ---------- photo + video viewer ---------- */
-(()=>{const figs=document.querySelectorAll(".gallery figure");if(!figs.length)return;
+(()=>{const figs=document.querySelectorAll(".gallery figure,.shopgrid figure,.feat-vid");if(!figs.length)return;
 const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");
 lb.innerHTML='<img alt=""><video controls playsinline loop></video><div class="cap"></div><button class="pv" aria-label="Previous">&#8249;</button><button class="nx" aria-label="Next">&#8250;</button><button class="x" aria-label="Close">&times;</button>';
 document.body.appendChild(lb);const im=lb.querySelector("img"),vd=lb.querySelector("video"),cap=lb.querySelector(".cap"),pv=lb.querySelector(".pv"),nx=lb.querySelector(".nx");let list=[],i=0,name="";
@@ -380,7 +380,7 @@ const go=d=>{i=(i+d+list.length)%list.length;show()};
 figs.forEach(f=>{const m=f.querySelector("video")?.getAttribute("src")||f.querySelector("img")?.getAttribute("src");
  const v=f.querySelector("video")?.getAttribute("src"),ph=f.dataset.photos?f.dataset.photos.split(","):null;const p=ph?(v?[v,...ph]:ph):[m];
  if(f.dataset.photos){const n=p.length-1,nv=p.slice(1).filter(u=>/\.mp4$/.test(u)).length,np=n-nv;f.dataset.count="+"+[np?np+(np==1?" photo":" photos"):"",nv?nv+(nv==1?" video":" videos"):""].filter(Boolean).join(", ");}f.tabIndex=0;f.setAttribute("role","button");
- const open=()=>{list=p;i=0;name=f.querySelector("figcaption").textContent;show();lb.hidden=false;document.body.style.overflow="hidden"};
+ const open=()=>{list=p;i=0;name=f.querySelector("figcaption b")?.textContent||f.querySelector("figcaption")?.textContent||f.querySelector("video")?.getAttribute("aria-label")||"";show();lb.hidden=false;document.body.style.overflow="hidden"};
  f.addEventListener("click",open);f.addEventListener("keydown",e=>{if(e.key==="Enter")open()})});
 const close=()=>{lb.hidden=true;vd.pause();document.body.style.overflow=""};
 lb.querySelector(".x").onclick=close;pv.onclick=e=>{e.stopPropagation();go(-1)};nx.onclick=e=>{e.stopPropagation();go(1)};
