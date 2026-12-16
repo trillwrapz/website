@@ -312,7 +312,8 @@ if(ff){
     if(!document.getElementById("f-agree").checked)return err("Please confirm you've read and agree to the Terms and Conditions before sending.");
     if(!ff.checkValidity()){ff.reportValidity();return}
     const biz=document.getElementById("f-biz").value,n=[...ff.querySelectorAll('.vrow')].length;
-    document.getElementById("f-subject").value=`>>> NEW FLEET LEAD <<< ${biz.toUpperCase()} (${n} vehicle type${n>1?"s":""})`;
+    document.getElementById("f-subject").value=`⚡ FLEET LEAD ⚡ ${biz.toUpperCase()} (${n} vehicle type${n>1?"s":""})`;
+    const fn=ff.querySelector("[name=from_name]");if(fn)fn.value="🔥🚗🚗🔥 FLEET LEAD 🚚🚚";
     const b=document.getElementById("fleetBtn");b.disabled=true;b.textContent="Sending…";
     const fi=document.getElementById("f-files");
     if(fi&&fi.files.length){
@@ -365,7 +366,9 @@ if(form){
     if(!form.reportValidity()) return;
     const lead=score();
     $("q-score").value=lead; $("q-tl").value=$("q-when").selectedOptions[0].text;
-    $("q-subject").value=`>>> NEW ${lead} LEAD <<< ${$("q-vehicle").value.toUpperCase()} | ${picked().join(", ")}`;
+    const tag={HOT:["🔥🔥🔥","❗ HOT LEAD ❗"],WARM:["✅✅","✅ WARM LEAD ✅"],COLD:["🧊❄️","❄️ COLD LEAD ❄️"]}[lead];
+    form.querySelector("[name=from_name]").value=`🔥🚗🚗🔥 ${lead} LEAD ${tag[0]}`;
+    $("q-subject").value=`${tag[1]} ${$("q-vehicle").value.toUpperCase()} | ${picked().join(", ")}`;
     const btn=$("sendBtn"); btn.disabled=true; btn.textContent="Sending…";
     try{
       await w3f(form);
