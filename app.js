@@ -278,7 +278,7 @@ function ghlNotify(d){
 }
 /* ---------- fleet form ---------- */
 async function w3f(f){
-  const d={};for(const [k,v] of new FormData(f)){if(k==="botcheck")continue;d[k]=k in d?d[k]+", "+v:v}
+  const d={};for(const [k,v] of new FormData(f)){if(k==="botcheck"||v instanceof File)continue;d[k]=k in d?d[k]+", "+v:v}
   if(f.querySelector('[name=botcheck]').checked)return;
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d),signal:ctl.signal});
