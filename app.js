@@ -271,6 +271,7 @@ function ghlNotify(d){
       vehicle:d.vehicle||(d.business?("FLEET: "+d.business+(d.fleet?" ("+d.fleet+")":"")):""),
       services:d.services||d.fleet_types||d.coverage||(d.business?"Fleet branding":""),
       wrap_color:d.wrap_color||"",timeline:d.timeline_text||d.timeline||"",lead_score:d.lead_score||(d.business?"FLEET":""),
+      lead_emoji:({HOT:"🔥🚗🚗🔥",WARM:"✅🚗🚗✅",COLD:"🧊🚗🚗🧊",FLEET:"⚡🚚🚚⚡"})[d.lead_score||(d.business?"FLEET":"")]||"🚗",
       budget:d.budget||"",message:d.message||d.description||"",form:d.business?"Fleet form":"Quote form",page_url:location.href,source:"Website"};
     fetch(GHL_HOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p),keepalive:true}).catch(()=>{});
   }catch(_){}
