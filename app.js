@@ -317,18 +317,24 @@ if(ff){
     const fn=ff.querySelector("[name=from_name]");if(fn)fn.value="⚡🚚🚚⚡ FLEET LEAD";
     const b=document.getElementById("fleetBtn");b.disabled=true;b.textContent="Sending…";
     const fi=document.getElementById("f-files");
+    let photoFD=null;
     if(fi&&fi.files.length){
       if(ff.querySelector('[name=botcheck]').checked)return;
-      b.textContent="Uploading photos…";
+      b.textContent="Preparing photos…";
       try{await shrinkFiles(fi)}catch(_){}
       const tot=[...fi.files].reduce((s,f)=>s+f.size,0);
       if(tot>10*1024*1024){b.disabled=false;b.textContent="Send fleet request";return err("Those files add up to more than 10MB. Remove a few, or text them to 737-373-3409 after sending.")}
-      ["access_key","from_name","botcheck"].forEach(n=>{const x=ff.querySelector(`[name=${n}]`);if(x)x.disabled=true});
-      const add=(n,v)=>{const x=document.createElement("input");x.type="hidden";x.name=n;x.value=v;ff.appendChild(x)};
-      add("_subject",document.getElementById("f-subject").value+" + photos");add("_captcha","false");add("_template","table");
-      add("_next",location.origin+location.pathname+"?sent=1#fleet-form");
-      ghlNotify(formObj(ff));
-      ff.action="https://formsubmit.co/wrapteam@trillwrapz.com";setTimeout(()=>ff.submit(),150);return;
+      photoFD=new FormData(ff);["access_key","from_name","botcheck"].forEach(n=>photoFD.delete(n));
+      photoFD.set("_subject",document.getElementById("f-subject").value+" + PHOTOS");photoFD.set("_captcha","false");photoFD.set("_template","table");
+      let pn=ff.querySelector('[name=photos]');if(!pn){pn=document.createElement("input");pn.type="hidden";pn.name="photos";ff.appendChild(pn)}
+      pn.value=fi.files.length+" file(s) attached - they come in a separate email marked + PHOTOS";
+    }
+    if(photoFD){
+      try{await w3f(ff)}catch(_){b.disabled=false;b.textContent="Send fleet request";return err("Your request didn't go through. Please call or text 737-373-3409, or email wrapteam@trillwrapz.com.")}
+      b.textContent="Uploading photos…";
+      await Promise.race([fetch("https://formsubmit.co/wrapteam@trillwrapz.com",{method:"POST",mode:"no-cors",body:photoFD}).catch(()=>{}),new Promise(r=>setTimeout(r,45000))]);
+      ff.reset();ff.hidden=true;const s=document.getElementById("fleetSent");s.hidden=false;s.textContent="Got it! Your fleet request and photos were sent to the Trill Wrapz team. We'll reach out soon.";s.scrollIntoView({behavior:"smooth",block:"center"});
+      b.disabled=false;b.textContent="Send fleet request";return;
     }
     try{await w3f(ff);ff.reset();ff.hidden=true;document.getElementById("fleetSent").hidden=false;document.getElementById("fleetSent").scrollIntoView({behavior:"smooth",block:"center"})}
     catch(_){err("Your request didn't go through. Please call or text 737-373-3409, or email wrapteam@trillwrapz.com.")}
