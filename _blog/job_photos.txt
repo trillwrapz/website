@@ -1,4 +1,4 @@
-# Photos used for the day-2 follow-up text (one per day, in order). Only Trill Wrapz jobs, no other businesses' signs.
+# Photos used for the day-2 follow-up text (one per day, in order). Trill Wrapz jobs only (the Northeast Customs building is where we rent our bay).
 c8-green.webp
 m4-satin-black.webp
 bmw3-purple.webp
@@ -17,3 +17,8 @@ gtr-side.webp
 c8-olive.webp
 blue-bmw.webp
 m4-two-tone.webp
+c7-storefront.webp
+charger-widebody.webp
+chevy-ss-gold.webp
+tesla-s-matte.webp
+miata-purple.webp
