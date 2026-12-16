@@ -1,0 +1,44 @@
+name: Rotate day-2 text photo
+
+# Every morning swap assets/latest-job.jpg to the next job photo in _blog/job_photos.txt,
+# so leads get a different car in their day-2 follow-up text.
+on:
+  schedule:
+    - cron: "7 11 * * *"   # about 5 AM Central every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-blog
+  cancel-in-progress: false
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 _blog/rotate_photo.py
+      - name: Commit and push if the photo changed
+        id: push
+        run: |
+          git add assets/latest-job.jpg
+          if git diff --cached --quiet; then echo "Same photo."; exit 0; fi
+          git config user.name "Trill Wrapz blog bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rotate day-2 text photo ($(TZ=America/Chicago date +%F))"
+          git push
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the live site
+        if: steps.push.outputs.pushed == '1'
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"
