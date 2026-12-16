@@ -1,0 +1,48 @@
+name: Publish scheduled blog posts
+
+# Posts in _blog/posts.json with a future "date" stay hidden.
+# Every Sunday morning this rebuilds the blog so any post dated today (or earlier) goes live.
+on:
+  schedule:
+    - cron: "17 13 * * 0"   # Sunday 7:17 AM Central (8:17 during daylight time)
+    - cron: "47 16 * * 0"   # backup run the same Sunday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-blog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build blog
+        run: python3 _blog/build.py
+      - name: Commit and push if anything changed
+        id: push
+        run: |
+          git add blog sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+            exit 0
+          fi
+          git config user.name "Trill Wrapz blog bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish scheduled blog post ($(TZ=America/Chicago date +%F))"
+          git push
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the live site
+        if: steps.push.outputs.pushed == '1'
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"
