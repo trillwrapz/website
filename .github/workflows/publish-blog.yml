@@ -1,11 +1,11 @@
 name: Publish scheduled blog posts
 
 # Posts in _blog/posts.json with a future "date" stay hidden.
-# Every Sunday morning this rebuilds the blog so any post dated today (or earlier) goes live.
+# Every Sunday and Wednesday morning this rebuilds the blog so any post dated today (or earlier) goes live.
 on:
   schedule:
-    - cron: "17 13 * * 0"   # Sunday 7:17 AM Central (8:17 during daylight time)
-    - cron: "47 16 * * 0"   # backup run the same Sunday
+    - cron: "17 13 * * 0,3" # Sunday and Wednesday 7:17 AM Central (8:17 during daylight time)
+    - cron: "47 16 * * 0,3" # backup run the same morning
   workflow_dispatch:
 
 permissions:
