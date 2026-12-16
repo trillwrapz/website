@@ -325,9 +325,9 @@ if(ff){
       const tot=[...fi.files].reduce((s,f)=>s+f.size,0);
       if(tot>10*1024*1024){b.disabled=false;b.textContent="Send fleet request";return err("Those files add up to more than 10MB. Remove a few, or text them to 737-373-3409 after sending.")}
       photoFD=new FormData(ff);["access_key","from_name","botcheck"].forEach(n=>photoFD.delete(n));
-      photoFD.set("_subject",document.getElementById("f-subject").value+" + PHOTOS");photoFD.set("_captcha","false");photoFD.set("_template","table");
+      photoFD.set("_subject",`⚡🚚🚚⚡ FLEET PHOTOS 📸 ${biz.toUpperCase()} (${n} vehicle type${n>1?"s":""})`);photoFD.set("_captcha","false");photoFD.set("_template","table");
       let pn=ff.querySelector('[name=photos]');if(!pn){pn=document.createElement("input");pn.type="hidden";pn.name="photos";ff.appendChild(pn)}
-      pn.value=fi.files.length+" file(s) attached - they come in a separate email marked + PHOTOS";
+      pn.value=fi.files.length+" file(s) attached - they come in a separate email marked FLEET PHOTOS";
     }
     if(photoFD){
       try{await w3f(ff)}catch(_){b.disabled=false;b.textContent="Send fleet request";return err("Your request didn't go through. Please call or text 737-373-3409, or email wrapteam@trillwrapz.com.")}
