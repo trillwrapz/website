@@ -261,6 +261,20 @@ document.querySelectorAll("a[data-svc]").forEach(a=>a.addEventListener("click",e
   setTimeout(()=>document.getElementById("q-name")?.focus({preventScroll:true}),500);
 }));
 
+/* ---------- GoHighLevel text alert ---------- */
+const GHL_HOOK="https://services.leadconnectorhq.com/hooks/R0pxgSYS4YGN3ri7cXsX/webhook-trigger/5552d4a0-f027-4ed0-a01c-c4ad623f35ba";
+function formObj(f){const d={};for(const [k,v] of new FormData(f)){if(v instanceof File)continue;d[k]=k in d?d[k]+", "+v:v}return d}
+function ghlNotify(d){
+  try{
+    const full=(d.name||"").trim(),parts=full.split(/\s+/);
+    const p={full_name:full,first_name:parts[0]||"",last_name:parts.slice(1).join(" "),phone:d.phone||"",email:d.email||"",
+      vehicle:d.vehicle||(d.business?("FLEET: "+d.business+(d.fleet?" ("+d.fleet+")":"")):""),
+      services:d.services||d.fleet_types||d.coverage||(d.business?"Fleet branding":""),
+      wrap_color:d.wrap_color||"",timeline:d.timeline_text||d.timeline||"",lead_score:d.lead_score||(d.business?"FLEET":""),
+      budget:d.budget||"",message:d.message||d.description||"",form:d.business?"Fleet form":"Quote form",page_url:location.href,source:"Website"};
+    fetch(GHL_HOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p),keepalive:true}).catch(()=>{});
+  }catch(_){}
+}
 /* ---------- fleet form ---------- */
 async function w3f(f){
   const d={};for(const [k,v] of new FormData(f)){if(k==="botcheck")continue;d[k]=k in d?d[k]+", "+v:v}
@@ -268,6 +282,7 @@ async function w3f(f){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d),signal:ctl.signal});
   clearTimeout(t);const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;
+  ghlNotify(d);
 }
 async function shrinkFiles(fi){
   const out=new DataTransfer();
@@ -310,7 +325,8 @@ if(ff){
       const add=(n,v)=>{const x=document.createElement("input");x.type="hidden";x.name=n;x.value=v;ff.appendChild(x)};
       add("_subject",document.getElementById("f-subject").value+" + photos");add("_captcha","false");add("_template","table");
       add("_next",location.origin+location.pathname+"?sent=1#fleet-form");
-      ff.action="https://formsubmit.co/wrapteam@trillwrapz.com";ff.submit();return;
+      ghlNotify(formObj(ff));
+      ff.action="https://formsubmit.co/wrapteam@trillwrapz.com";setTimeout(()=>ff.submit(),150);return;
     }
     try{await w3f(ff);ff.reset();ff.hidden=true;document.getElementById("fleetSent").hidden=false;document.getElementById("fleetSent").scrollIntoView({behavior:"smooth",block:"center"})}
     catch(_){err("Your request didn't go through. Please call or text 737-373-3409, or email wrapteam@trillwrapz.com.")}
