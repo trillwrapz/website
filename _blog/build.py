@@ -16,6 +16,10 @@ HDR = up(re.search(r'<!--H-->.*?<!--/H-->', terms, re.S).group(0))
 FTR = up(re.search(r'<footer>.*?<!--/F-->', terms, re.S).group(0))
 GA = re.search(r'<!-- Google tag.*?</script>\s*<script>.*?</script>', terms, re.S).group(0)
 posts = json.load(open(P("_blog", "posts.json"), encoding="utf-8"))
+from zoneinfo import ZoneInfo
+TODAY = os.environ.get("BLOG_TODAY") or datetime.datetime.now(ZoneInfo("America/Chicago")).date().isoformat()
+queued = [p for p in posts if p["date"] > TODAY]
+posts = [p for p in posts if p["date"] <= TODAY]  # posts dated in the future stay hidden until their day
 posts.sort(key=lambda p: p["date"], reverse=True)
 def nice(d): return datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
 def head(title, desc, url, img, extra=""):
@@ -102,11 +106,11 @@ idx = head("Wrap, Tint, PPF and Ceramic Coating Blog | Trill Wrapz San Antonio",
 </main>
 ''' + tail()
 open(P("blog", "index.html"), "w", encoding="utf-8").write(idx)
-today = datetime.date.today().isoformat()
+today = TODAY
 urls = [("", "weekly", "1.0"), ("fleet.html", "monthly", "0.8"), ("shop.html", "monthly", "0.7"), ("blog/", "weekly", "0.8"),
         ("terms.html", "yearly", "0.2"), ("privacy.html", "yearly", "0.2")] + [(f"blog/{p['slug']}.html", "monthly", "0.7") for p in posts]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{SITE}/{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u, c, pr in urls) + "</urlset>\n"
 open(P("sitemap.xml"), "w").write(sm)
 open(P("robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-print("built", len(posts), "posts, version", VER)
+print("built", len(posts), "posts, version", VER, "| queued:", ", ".join(q["date"]+" "+q["slug"] for q in sorted(queued, key=lambda q: q["date"])) or "none")
